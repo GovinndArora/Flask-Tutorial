@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">MyTodo</a>
+  </div>
+</nav>
+
+<main class="container py-5 text-center">
+  {% if completed %}
+  <div class="alert alert-success">Pomodoro completed! Your focus session was recorded.</div>
+  {% endif %}
+
+  <div class="card shadow-sm mx-auto" style="max-width: 520px;">
+    <div class="card-body py-5">
+      <h1 class="h4">{{ todo.title }}</h1>
+      <p class="text-muted">{{ todo.desc }}</p>
+      <div id="timer" class="display-1 fw-bold my-4" aria-live="polite">25:00</div>
+      <div class="d-flex justify-content-center gap-2">
+        <button id="start" class="btn btn-dark" type="button">Start Focus</button>
+        <button id="reset" class="btn btn-outline-secondary" type="button">Reset</button>
+      </div>
+      <form action="/pomodoro/{{ todo.sno }}" method="POST" class="mt-4">
+        <button id="complete" type="submit" class="btn btn-success" disabled>Complete Session</button>
+      </form>
+      <p class="small text-muted mt-3">Sessions completed: {{ todo.pomodoro_sessions or 0 }}</p>
+    </div>
+  </div>
+</main>
+
+<script>
+  const duration = 25 * 60;
+  let remaining = duration;
+  let intervalId = null;
+  const timer = document.getElementById("timer");
+  const startButton = document.getElementById("start");
+  const resetButton = document.getElementById("reset");
+  const completeButton = document.getElementById("complete");
+
+  function renderTime() {
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    timer.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  startButton.addEventListener("click", function () {
+    if (intervalId) return;
+    intervalId = setInterval(function () {
+      remaining -= 1;
+      renderTime();
+      if (remaining <= 0) {
+        clearInterval(intervalId);
+        intervalId = null;
+        completeButton.disabled = false;
+        timer.textContent = "Time!";
+      }
+    }, 1000);
+  });
+
+  resetButton.addEventListener("click", function () {
+    if (intervalId) clearInterval(intervalId);
+    intervalId = null;
+    remaining = duration;
+    completeButton.disabled = true;
+    renderTime();
+  });
+</script>
+{% endblock body %}

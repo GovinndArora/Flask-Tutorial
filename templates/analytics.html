@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">MyTodo</a>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Productivity Analytics</h1>
+    <a href="/" class="btn btn-outline-dark">Back to Todos</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-3">
+      <div class="card shadow-sm h-100"><div class="card-body"><span class="text-muted">Total Todos</span><h2 class="mt-2">{{ total }}</h2></div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card shadow-sm h-100"><div class="card-body"><span class="text-muted">Open</span><h2 class="mt-2">{{ open_count }}</h2></div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card shadow-sm h-100"><div class="card-body"><span class="text-muted">Completed</span><h2 class="mt-2">{{ completed }}</h2></div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card shadow-sm h-100"><div class="card-body"><span class="text-muted">Completion Rate</span><h2 class="mt-2">{{ completion_rate }}%</h2></div></div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h5">Deadlines</h2>
+          <p class="mb-1"><strong>{{ overdue }}</strong> overdue</p>
+          <p class="mb-0"><strong>{{ due_this_week }}</strong> due within 7 days</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h5">Focus</h2>
+          <p class="display-6 mb-1">{{ pomodoro_sessions }}</p>
+          <p class="text-muted mb-0">Pomodoro sessions</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h5">Priorities</h2>
+          <p class="mb-1">High: <strong>{{ priority_counts.high }}</strong></p>
+          <p class="mb-1">Medium: <strong>{{ priority_counts.medium }}</strong></p>
+          <p class="mb-0">Low: <strong>{{ priority_counts.low }}</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock body %}

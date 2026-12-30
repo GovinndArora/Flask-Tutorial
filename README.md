@@ -4,7 +4,11 @@ A lightweight full-stack todo application built with Flask, Flask-SQLAlchemy, SQ
 
 ## Features
 
-- Create todo items with a title and description
+- Create todo items with a title, description, priority, and due date
+- Mark todos as complete or reopen them
+- Filter the todo list by open or completed status
+- Start a 25-minute Pomodoro focus timer for a todo
+- View productivity analytics, overdue tasks, priorities, and focus sessions
 - View all todos on the home page
 - Update existing todo items
 - Delete todo items
@@ -103,7 +107,11 @@ Open **http://127.0.0.1:5000** in a browser.
 | `POST` | `/` | Creates a new todo |
 | `GET` | `/update/<id>` | Displays the update form |
 | `POST` | `/update/<id>` | Updates a todo |
-| `GET` | `/delete/<id>` | Deletes a todo |
+| `POST` | `/delete/<id>` | Deletes a todo |
+| `POST` | `/complete/<id>` | Marks a todo complete or open |
+| `GET` | `/pomodoro/<id>` | Opens the 25-minute Pomodoro timer |
+| `POST` | `/pomodoro/<id>` | Records a completed Pomodoro session |
+| `GET` | `/analytics` | Displays productivity and deadline analytics |
 | `GET` | `/show` | Prints all todos to the server console |
 
 ## Development
@@ -130,6 +138,11 @@ Flask-SQLAlchemy creates `todo.db` inside the application's `instance` directory
 - `title`: Todo title
 - `desc`: Todo description
 - `date_created`: Creation timestamp
+- `due_date`: Optional due date
+- `priority`: Low, medium, or high
+- `is_completed`: Completion status
+- `completed_at`: Completion timestamp
+- `pomodoro_sessions`: Number of completed Pomodoro sessions
 
 ## Contributing
 
